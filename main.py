@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Bathroom mirror note: warmth, wit, a real voice.
+"""Bathroom mirror note: wit, warmth, a real voice.
 
 Generic entries say "you've got this". A real housemate names
-what they actually saw at 6 a.m.: toothpaste on the chin, one
-sock inside-out — and still calls it the best face in the house.
+what they actually saw at 6 a.m. — toothpaste on the chin, hair
+like a startled heron — and still calls it their favourite view
+in the house. Specific beats motivational.
 """
 import os
 from pathlib import Path
 
 ENTRY = (
-    "Morning, champion: toothpaste on your chin, left sock "
-    "inside-out, and still the best face this house has ever "
-    "woken up to."
+    "Morning, love: toothpaste on your chin, hair like a startled "
+    "heron — still my favourite view in this house."
 )
 
 
@@ -28,8 +28,8 @@ def output_dir() -> Path:
 def main() -> None:
     assert 1 <= len(ENTRY) <= 140, len(ENTRY)  # the gate
     assert "\n" not in ENTRY
-    assert "toothpaste on your chin" in ENTRY  # the seen detail
-    assert "best face" in ENTRY                # warmth, not advice
+    assert "startled heron" in ENTRY  # the seen detail
+    assert "favourite view" in ENTRY  # warmth, not advice
     target = output_dir()
     target.mkdir(parents=True, exist_ok=True)
     (target / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
