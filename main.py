@@ -1,39 +1,36 @@
 #!/usr/bin/env python3
-"""Bathroom mirror note: wit, warmth, a real voice.
-
-Generic entries say "you've got this". A real housemate names
-what they actually saw at 6 a.m. — toothpaste on the chin, hair
-like a startled heron — and still calls it their favourite view
-in the house. Specific beats motivational.
-"""
+# A note for the bathroom mirror, written the way a housemate
+# actually talks at dawn: teasing first, tender underneath.
+# The heron hair is the joke; the favourite view is the point.
 import os
-from pathlib import Path
 
-ENTRY = (
-    "Morning, love: toothpaste on your chin, hair like a startled "
-    "heron — still my favourite view in this house."
-)
+NOTE = ("Morning, love: toothpaste on your chin, hair like a "
+        "startled heron — still my favourite view in this house.")
 
 
-def output_dir() -> Path:
-    override = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if override:
-        return Path(override)
-    shared = Path("/output")
-    if shared.is_dir() and os.access(shared, os.W_OK):
-        return shared
-    return Path("./output")
+def destination():
+    chosen = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if chosen:
+        return chosen
+    if os.path.isdir("/output") and os.access("/output", os.W_OK):
+        return "/output"
+    return "output"
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 140, len(ENTRY)  # the gate
-    assert "\n" not in ENTRY
-    assert "startled heron" in ENTRY  # the seen detail
-    assert "favourite view" in ENTRY  # warmth, not advice
-    target = output_dir()
-    target.mkdir(parents=True, exist_ok=True)
-    (target / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+def run():
+    if not 1 <= len(NOTE) <= 140:
+        raise SystemExit(f"note length {len(NOTE)} outside 1..140")
+    if "\n" in NOTE or "heron" not in NOTE:
+        raise SystemExit("note must stay one line, heron included")
+    if "favourite view" not in NOTE:
+        raise SystemExit("warmth missing: keep the favourite view")
+    folder = destination()
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "entry.txt"), "w",
+              encoding="utf-8") as handle:
+        handle.write(NOTE + "\n")
+    print(NOTE)
 
 
 if __name__ == "__main__":
-    main()
+    run()
